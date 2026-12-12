@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habit 1 free · The Hart Rules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Source+Serif+4:wght@400;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#F2994A;--teal:#16A085;--night:#3D2C5E;--night-d:#2C1F45;--cream:#FFF8EC;--ink:#1E1E24;--muted:#5B5463;--line:#EADFCB;
+  --display:"Fraunces",Georgia,serif;--text:"Source Serif 4",Georgia,serif}
+html[dir=rtl]{--display:"Tajawal","Segoe UI",Tahoma,sans-serif;--text:"Tajawal","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 var(--text)}
+html[dir=rtl] body{font-size:18px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{max-width:600px;margin:0 auto;padding:0 20px}
+.hero{background:radial-gradient(120% 80% at 85% 0%,#5A3F86 0%,var(--night) 55%,var(--night-d) 100%);color:var(--cream);padding:18px 0 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.brand{font:700 16px var(--display);color:var(--cream);text-decoration:none}
+.lang{font:600 14px var(--text);background:transparent;color:var(--cream);border:1px solid rgba(255,248,236,.5);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tag{display:inline-block;background:var(--teal);color:#fff;font:700 13px var(--text);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+h1{font:800 clamp(28px,7.5vw,38px)/1.12 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.line{margin-top:14px;background:rgba(255,248,236,.09);border:1px solid rgba(255,248,236,.22);border-radius:14px;padding:12px 16px;font:700 19px/1.4 var(--display)}
+.btn{display:inline-block;text-decoration:none;font:700 17px var(--text);border-radius:12px;padding:14px 24px;margin-top:18px}
+.btn-main{background:var(--orange);color:var(--ink);box-shadow:0 6px 18px rgba(242,153,74,.35)}
+.btn-dark{background:var(--night);color:var(--cream)}
+.note{font-size:14px;opacity:.85;margin-top:8px}
+main{padding:28px 0 40px}
+h2{font:800 22px/1.25 var(--display);margin-bottom:10px}
+.page{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(44,31,69,.12);margin:6px 0 26px}
+ol{padding-inline-start:22px;margin-bottom:26px}li{margin-bottom:8px}
+.next{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.next p{color:var(--muted)}
+.back{display:block;margin-top:22px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><a class="brand" href="./">The Hart Rules</a><button class="lang" id="lang"></button></div>
+  <span class="tag" id="tag"></span>
+  <h1 id="h1"></h1>
+  <div class="line" id="line"></div>
+  <a class="btn btn-main" id="dl" download></a>
+  <p class="note" id="note"></p>
+</div></header>
+<main class="wrap">
+  <h2 id="h2a"></h2>
+  <img class="page" id="pic" alt="">
+  <h2 id="h2b"></h2>
+  <ol id="steps"></ol>
+  <section class="next">
+    <h2 id="h2c"></h2>
+    <p id="nextp"></p>
+    <a class="btn btn-dark" id="book"></a>
+  </section>
+  <a class="back" href="./" id="back"></a>
+</main>
+<script>
+const T={
+ en:{dir:"ltr",lang:"عربي",tag:"Free",h1:"Habit 1: Start soft",line:"“I feel… about this… I need…”",
+  dl:"Download the free page (PDF)",note:"One page. No sign-up, no email.",h2a:"What's inside",
+  h2b:"Try it tonight in 3 steps",steps:["<b>I feel…</b> Name your feeling in a plain word: tired, worried, rushed.","<b>about this…</b> One thing only, not its whole history.","<b>I need…</b> A specific request they can say yes to in the next half hour."],
+  h2c:"Did it help?",nextp:"Habit 1 is one of seven. The book gives you all seven habits with the exact words for each moment.",
+  book:"Get the book · $14.99",bookUrl:"https://ruleshart.gumroad.com/l/mdralv",back:"← Back to all products",pdf:"files/rule1-free-en.pdf",img:"img/en-rule1-page.jpg"},
+ ar:{dir:"rtl",lang:"English",tag:"ببلاش",h1:"العادة ١: ابدأ بلطف",line:"«أنا أشعر… بخصوص هذا… وأحتاج…»",
+  dl:"نزّل الصفحة ببلاش (PDF)",note:"صفحة وحدة. بدون تسجيل وبدون إيميل.",h2a:"شو فيها",
+  h2b:"جرّبها الليلة بـ٣ خطوات",steps:["<b>أنا أشعر…</b> سمِّ شعورك بكلمة بسيطة: تعب، قلق، ضغط.","<b>بخصوص هذا…</b> أمر واحد بس، مش تاريخه كله.","<b>وأحتاج…</b> طلب محدد بيقدر الطرف التاني يقول له «نعم» خلال نص ساعة."],
+  h2c:"نفعتك؟",nextp:"العادة ١ وحدة من سبع عادات. الكتاب فيه السبع عادات كلها، مع الكلمات بالضبط لكل موقف.",
+  book:"اشتري الكتاب · $14.99",bookUrl:"https://ruleshart.gumroad.com/l/eiugy",back:"→ رجوع لكل المنتجات",pdf:"files/rule1-free-ar.pdf",img:"img/ar-rule1-page.jpg"}
+};
+const $=id=>document.getElementById(id);
+function render(l){const t=T[l];document.documentElement.lang=l;document.documentElement.dir=t.dir;
+ for(const k of["tag","h1","line","note","h2a","h2b","h2c","nextp","back"])$(k).textContent=t[k];
+ $("lang").textContent=t.lang;$("dl").textContent=t.dl;$("dl").href=t.pdf;$("pic").src=t.img;
+ $("steps").innerHTML=t.steps.map(s=>`<li>${s}</li>`).join("");
+ $("book").textContent=t.book;$("book").href=t.bookUrl;
+ try{localStorage.setItem("hart-lang",l)}catch(e){}}
+let lang=new URLSearchParams(location.search).get("lang")||(()=>{try{return localStorage.getItem("hart-lang")}catch(e){return null}})()||((navigator.language||"").startsWith("ar")?"ar":"en");
+if(!T[lang])lang="en";render(lang);
+$("lang").onclick=()=>render(lang=lang==="ar"?"en":"ar");
+</script>
+</body>
+</html>

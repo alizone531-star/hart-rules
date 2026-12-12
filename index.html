@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hart Rules · قوانين عائلة هارت</title>
+<meta name="description" content="Seven habits for calmer arguments at home. A short book and printables from the Hart family.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Serif+4:wght@400;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#F2994A;--teal:#16A085;--night:#3D2C5E;--night-d:#2C1F45;--cream:#FFF8EC;--paper:#FFFDF8;--ink:#1E1E24;--muted:#5B5463;--line:#EADFCB;
+  --display:"Fraunces",Georgia,serif;--text:"Source Serif 4",Georgia,serif}
+html[dir=rtl]{--display:"Tajawal","Segoe UI",Tahoma,sans-serif;--text:"Tajawal","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--orange);color:var(--ink)}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+html[dir=rtl] body{font-size:18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{max-width:600px;margin:0 auto;padding:0 20px}
+
+/* hero: the offer and its action in the first screen */
+.hero{background:radial-gradient(120% 80% at 85% 0%,#5A3F86 0%,var(--night) 55%,var(--night-d) 100%);color:var(--cream);padding:18px 0 34px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.brand{font:700 16px var(--display);letter-spacing:.01em}
+.lang{font:600 14px var(--text);background:transparent;color:var(--cream);border:1px solid rgba(255,248,236,.5);border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .2s}
+.lang:hover{background:rgba(255,248,236,.14)}
+.hero-grid{display:grid;grid-template-columns:1fr 132px;gap:20px;align-items:center}
+h1{font:800 clamp(30px,8vw,42px)/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+html[dir=rtl] h1{letter-spacing:0;line-height:1.25}
+.lead{margin-top:12px;color:#EFE6F7;font-size:17px;text-wrap:pretty}
+.cover{width:132px;border-radius:10px;box-shadow:0 14px 28px -10px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.3);transform:rotate(3deg)}
+html[dir=rtl] .cover{transform:rotate(-3deg)}
+.say{margin-top:22px;background:rgba(255,248,236,.08);border:1px solid rgba(255,248,236,.18);border-radius:14px;padding:14px 16px}
+.say small{display:block;font:600 13px var(--text);color:#D9CCEA;margin-bottom:4px}
+.say q{font:600 19px/1.4 var(--display);quotes:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:700 16px var(--text);text-decoration:none;border:0;cursor:pointer;transition:transform .15s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--orange);color:var(--ink);box-shadow:0 6px 16px -6px rgba(242,153,74,.7)}
+.btn-main:hover{background:#F5A862}
+.btn-ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(255,248,236,.55)}
+.btn-ghost:hover{background:rgba(255,248,236,.12)}
+.btn-dark{background:var(--night);color:var(--cream)}
+.btn-dark:hover{background:#4C3872}
+.btn[aria-disabled=true]{background:#ECE5D9;color:#7C7484;box-shadow:none;pointer-events:none}
+.hero .price-note{font-size:15px;color:#E6DCF2}
+.hero .price-note b{unicode-bidi:isolate;direction:ltr;color:#fff;font-variant-numeric:tabular-nums}
+
+/* the path: free → book → kit → program */
+main{padding:34px 0 8px}
+h2.sec{font:800 22px/1.2 var(--display);margin-bottom:6px}
+.sec-sub{color:var(--muted);font-size:15.5px;margin-bottom:18px}
+.item{display:grid;grid-template-columns:84px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px -6px rgba(61,44,94,.18)}
+.item.star{border:2px solid var(--orange)}
+.thumb{width:84px;height:84px;border-radius:10px;object-fit:cover;object-position:top;background:var(--night)}
+.thumb.num{display:grid;place-items:center;color:var(--cream);font:800 28px var(--display);background:linear-gradient(160deg,#5A3F86,var(--night))}
+.item h3{font:700 18px/1.25 var(--display)}
+.item p{color:var(--muted);font-size:15px;margin:4px 0 12px;text-wrap:pretty}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row .btn{min-height:42px;padding:0 18px;font-size:15px}
+.price{font:700 17px var(--text);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.price s{color:#9A93A2;font-weight:400;margin-inline-end:6px}
+.price .free{color:var(--teal)}
+
+.social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+.social a{font:600 14px var(--text);text-decoration:none;color:var(--night);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 16px;transition:border-color .2s}
+.social a:hover{border-color:var(--night)}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:14px 0 40px;text-wrap:pretty}
+
+@media (max-width:380px){.hero-grid{grid-template-columns:1fr 100px}.cover{width:100px}.item{grid-template-columns:64px 1fr;gap:12px}.thumb{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><span class="brand" data-t="brand"></span><button class="lang" id="lang" type="button"></button></div>
+    <div class="hero-grid">
+      <div>
+        <h1 data-t="h1"></h1>
+        <p class="lead" data-t="lead"></p>
+      </div>
+      <img class="cover" id="cover" alt="">
+    </div>
+    <div class="say"><small data-t="sayLabel"></small><q data-t="say"></q></div>
+    <div class="actions" id="heroActions"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="sec" data-t="pathTitle"></h2>
+  <p class="sec-sub" data-t="pathSub"></p>
+  <div id="list"></div>
+  <div class="social" id="social"></div>
+</main>
+<footer class="wrap" data-t="foot"></footer>
+
+<script>
+/* ===== Ali: fill the links here. An empty link shows "Coming soon". ===== */
+const LINKS = {
+  free:    { en: "", ar: "" },                                          // Free Rule 1 (Gumroad, $0)
+  book:    { en: "https://ruleshart.gumroad.com/l/mdralv",
+             ar: "https://ruleshart.gumroad.com/l/eiugy" },              // The book, $14.99
+  kit:     { en: "", ar: "" },                                          // Fridge kit, $5
+  program: { en: "", ar: "" },                                          // 30-day program
+  social:  { instagram: "", tiktok: "", youtube: "", facebook: "" }
+};
+const LAUNCH_PRICE = true; // true = program shows $29 (launch price) instead of $39
+
+const T = {
+  en:{brand:"The Hart Rules",switch:"عربي",
+    h1:"Seven habits for calmer arguments at home.",
+    lead:"A short book that gives you the exact words to say when a fight starts, and how to fix it where the kids can see.",
+    sayLabel:"Habit 1 starts with one sentence:",
+    say:"“I feel… about this… I need…”",
+    buyBook:"Get the book", startFree:"Start free with Habit 1", bookPrice:"The book is <b>$14.99</b>",
+    pathTitle:"Start where you are",
+    pathSub:"Try one habit for free. If it helps, the book has all seven.",
+    soon:"Coming soon", free:"Free",
+    items:{
+      free:["Habit 1: Start soft","One page: the first sentence and how to try it tonight.","Get it free"],
+      book:["The Hart Rules (the book)","All seven habits, each with the exact words, told through one family's week.","Get the book"],
+      kit:["Fridge kit (add-on)","All seven habits on one page for the fridge, plus 21 phrase cards to print and cut.","Get the kit"],
+      program:["30 days to a calmer home","One short page a day: a Hart family moment, the sentence, a 5-minute exercise and a question for the two of you.","Start the program"]},
+    foot:"These guides are for everyday arguments. If there is violence, threats or fear at home, contact a professional or your local emergency services."},
+  ar:{brand:"قوانين عائلة هارت",switch:"English",
+    h1:"سبع عادات لخلافات أهدأ بالبيت.",
+    lead:"كتاب قصير بيعطيك الكلام بالزبط اللي بتحكيه لما تبلّش الخناقة، وكيف تصلّحوها قدّام الأولاد.",
+    sayLabel:"العادة الأولى بتبلّش بجملة وحدة:",
+    say:"«أنا أشعر... بخصوص هذا... وأحتاج...»",
+    buyBook:"اشتري الكتاب", startFree:"جرّب العادة الأولى ببلاش", bookPrice:"سعر الكتاب <b>$14.99</b>",
+    pathTitle:"ابدأ من وين ما بدك",
+    pathSub:"جرّب عادة وحدة ببلاش. إذا ساعدتك، الكتاب فيه السبعة.",
+    soon:"قريباً", free:"ببلاش",
+    items:{
+      free:["العادة ١: ابدأ بلطف","صفحة وحدة: أول جملة، وكيف تجرّبها الليلة.","خدها ببلاش"],
+      book:["قوانين عائلة هارت (الكتاب)","العادات السبعة، كل وحدة مع الكلام بالزبط، من خلال أسبوع عيلة وحدة.","اشتري الكتاب"],
+      kit:["عدّة الثلاجة (إضافة)","العادات السبعة بورقة وحدة للثلاجة، و٢١ كرت جمل للطباعة والقص.","خد العدّة"],
+      program:["٣٠ يوم لبيت أهدى","صفحة قصيرة كل يوم: لحظة من عيلة هارت، والجملة، وتمرين ٥ دقايق، وسؤال إلكم التنين.","ابدأ البرنامج"]},
+    foot:"هذه الأدلة للخلافات اليومية. إذا كان في البيت عنف أو تهديد أو خوف، تواصلوا مع مختص أو مع خدمات الطوارئ المحلية."}
+};
+const ITEMS = [
+  {key:"free",    img:l=>`img/${l}-free-rule1-thumb-600.png`, price:"free", cls:"btn-dark"},
+  {key:"book",    img:l=>`img/${l}-book-thumb-600.png`,       price:"$14.99", star:true, cls:"btn-main"},
+  {key:"kit",     img:l=>`img/${l}-kit.png`,                  price:"$5", cls:"btn-dark"},
+  {key:"program", img:null, num:"30", price:LAUNCH_PRICE?"<s>$39</s>$29":"$39", cls:"btn-dark"}
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const button = (url, label, cls, soon) => url
+  ? `<a class="btn ${cls}" href="${esc(url)}">${label}</a>`
+  : `<span class="btn ${cls}" aria-disabled="true">${soon}</span>`;
+
+function render(lang){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  document.getElementById("lang").textContent = t.switch;
+  const cover = document.getElementById("cover");
+  cover.src = `img/${lang}-book-thumb-600.png`; cover.alt = t.items.book[0];
+
+  const free = LINKS.free[lang];
+  document.getElementById("heroActions").innerHTML =
+    button(LINKS.book[lang], t.buyBook, "btn-main", t.soon) +
+    (free ? button(free, t.startFree, "btn-ghost", t.soon) : `<span class="price-note">${t.bookPrice}</span>`);
+
+  document.getElementById("list").innerHTML = ITEMS.map(it => {
+    const [name, desc, cta] = t.items[it.key];
+    const pic = it.img ? `<img class="thumb" src="${it.img(lang)}" alt="" loading="lazy">` : `<div class="thumb num" aria-hidden="true">${it.num}</div>`;
+    const price = it.price === "free" ? `<span class="free">${t.free}</span>` : it.price;
+    return `<article class="item${it.star?" star":""}">${pic}<div><h3>${name}</h3><p>${desc}</p><div class="row">${button(LINKS[it.key][lang], cta, it.cls, t.soon)}<span class="price">${price}</span></div></div></article>`;
+  }).join("");
+
+  const names = {instagram:"Instagram",tiktok:"TikTok",youtube:"YouTube",facebook:"Facebook"};
+  document.getElementById("social").innerHTML = Object.entries(LINKS.social).filter(([,u]) => u)
+    .map(([k,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${names[k]}</a>`).join("");
+  try { localStorage.setItem("hart-lang", lang); } catch(e) {}
+}
+let lang = (new URLSearchParams(location.search).get("lang"))
+  || (()=>{ try { return localStorage.getItem("hart-lang"); } catch(e) { return null; } })()
+  || ((navigator.language||"").startsWith("ar") ? "ar" : "en");
+if (!T[lang]) lang = "en";
+render(lang);
+document.getElementById("lang").onclick = () => render(lang = lang === "ar" ? "en" : "ar");
+</script>
+<!-- Gumroad overlay: checkout opens on top of this page -->
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</body>
+</html>

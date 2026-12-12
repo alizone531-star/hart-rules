@@ -103,7 +103,7 @@ const LINKS = {
   free:    { en: "free.html?lang=en", ar: "free.html?lang=ar" },                                          // Free Rule 1 (Gumroad, $0)
   book:    { en: "https://ruleshart.gumroad.com/l/mdralv",
              ar: "https://ruleshart.gumroad.com/l/eiugy" },              // The book, $14.99
-  kit:     { en: "", ar: "" },                                          // Fridge kit, $5
+  bundle:  { en: "", ar: "" },                                          // Calm Home bundle: book + program + kit gift
   program: { en: "", ar: "" },                                          // 30-day program
   social:  { instagram: "", tiktok: "", youtube: "", facebook: "" }
 };
@@ -122,8 +122,8 @@ const T = {
     items:{
       free:["Habit 1: Start soft","One page: the first sentence and how to try it tonight.","Get it free"],
       book:["The Hart Rules (the book)","All seven habits, each with the exact words, told through one family's week.","Get the book"],
-      kit:["Fridge kit (add-on)","All seven habits on one page for the fridge, plus 21 phrase cards to print and cut.","Get the kit"],
-      program:["30 days to a calmer home","One short page a day: a Hart family moment, the sentence, a 5-minute exercise and a question for the two of you.","Start the program"]},
+      program:["30 days to a calmer home + 🎁 fridge kit","One short page a day: a Hart family moment, the sentence, a 5-minute exercise and a question for the two of you. Gift: the fridge kit (all seven habits on one page + 21 phrase cards).","Start the program"],
+      bundle:["⭐ Calm Home bundle","The book + the 30-day program + 🎁 the fridge kit. Instead of $53.99 bought separately. Year-end price until 31 December: start the new year calmer.","Get the bundle"]},
     foot:"These guides are for everyday arguments. If there is violence, threats or fear at home, contact a professional or your local emergency services."},
   ar:{brand:"قوانين عائلة هارت",switch:"English",
     h1:"سبع عادات لخلافات أهدأ بالبيت.",
@@ -137,15 +137,15 @@ const T = {
     items:{
       free:["العادة ١: ابدأ بلطف","صفحة وحدة: أول جملة، وكيف تجرّبها الليلة.","خدها ببلاش"],
       book:["قوانين عائلة هارت (الكتاب)","العادات السبعة، كل وحدة مع الكلام بالزبط، من خلال أسبوع عيلة وحدة.","اشتري الكتاب"],
-      kit:["عدّة الثلاجة (إضافة)","العادات السبعة بورقة وحدة للثلاجة، و٢١ كرت جمل للطباعة والقص.","خد العدّة"],
-      program:["٣٠ يوم لبيت أهدى","صفحة قصيرة كل يوم: لحظة من عيلة هارت، والجملة، وتمرين ٥ دقايق، وسؤال إلكم التنين.","ابدأ البرنامج"]},
+      program:["٣٠ يوم لبيت أهدى + 🎁 عدّة الثلاجة","صفحة قصيرة كل يوم: لحظة من عيلة هارت، والجملة، وتمرين ٥ دقايق، وسؤال إلكم التنين. هدية: عدّة الثلاجة (السبع عادات بورقة وحدة + ٢١ كرت جمل).","ابدأ البرنامج"],
+      bundle:["⭐ باقة البيت الهادي","الكتاب + برنامج الـ٣٠ يوم + 🎁 عدّة الثلاجة. بدل $53.99 لو اشتريتهم لحال. سعر آخر السنة لحد ٣١ ديسمبر: ابدأوا السنة الجديدة ببيت أهدى.","خد الباقة"]},
     foot:"هذه الأدلة للخلافات اليومية. إذا كان في البيت عنف أو تهديد أو خوف، تواصلوا مع مختص أو مع خدمات الطوارئ المحلية."}
 };
 const ITEMS = [
   {key:"free",    img:l=>`img/${l}-free-rule1-thumb-600.png`, price:"free", cls:"btn-dark"},
-  {key:"book",    img:l=>`img/${l}-book-thumb-600.png`,       price:"$14.99", star:true, cls:"btn-main"},
-  {key:"kit",     img:l=>`img/${l}-kit.png`,                  price:"$5", cls:"btn-dark"},
-  {key:"program", img:null, num:"30", price:LAUNCH_PRICE?"<s>$39</s>$29":"$39", cls:"btn-dark"}
+  {key:"book",    img:l=>`img/${l}-book-thumb-600.png`,       price:"$14.99", cls:"btn-dark"},
+  {key:"program", img:null, num:"30", price:LAUNCH_PRICE?"<s>$39</s>$29":"$39", cls:"btn-dark"},
+  {key:"bundle",  img:l=>`img/${l}-kit.png`, price:LAUNCH_PRICE?"<s>$53.99</s>$39":"$44", star:true, cls:"btn-main"}
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const button = (url, label, cls, soon) => url

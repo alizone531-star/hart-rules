@@ -48,6 +48,10 @@ html[dir=rtl] .cover{transform:rotate(-3deg)}
 .hero .price-note{font-size:15px;color:#E6DCF2}
 .hero .price-note b{unicode-bidi:isolate;direction:ltr;color:#fff;font-variant-numeric:tabular-nums}
 
+.sale{background:linear-gradient(90deg,#E8553D,var(--orange));color:#fff;text-align:center;padding:9px 12px;font:700 14.5px/1.35 var(--text)}
+.sale b{font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr;display:inline-block;background:rgba(0,0,0,.18);border-radius:6px;padding:1px 7px;margin-inline-start:4px}
+.badge{display:inline-block;background:#E8553D;color:#fff;font:700 12.5px var(--text);border-radius:999px;padding:2px 9px;margin-inline-start:8px;vertical-align:middle;direction:ltr;unicode-bidi:isolate}
+.badge.teal{background:var(--teal)}
 /* the path: free → book → kit → program */
 main{padding:34px 0 8px}
 h2.sec{font:800 22px/1.2 var(--display);margin-bottom:6px}
@@ -74,6 +78,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:14px 0 40px;t
 </style>
 </head>
 <body>
+<div class="sale" id="sale" hidden></div>
 <header class="hero">
   <div class="wrap">
     <div class="top"><span class="brand" data-t="brand"></span><button class="lang" id="lang" type="button"></button></div>
@@ -107,7 +112,8 @@ const LINKS = {
   program: { en: "", ar: "" },                                          // 30-day program
   social:  { instagram: "", tiktok: "", youtube: "", facebook: "" }
 };
-const LAUNCH_PRICE = true; // true = program shows $29 (launch price) instead of $39
+const SALE_END = Date.parse("2027-01-01T00:00:00+02:00"); // year-end sale ends 31 Dec 2026 midnight (Israel time)
+const LAUNCH_PRICE = Date.now() < SALE_END; // auto: sale prices until then, regular prices after
 
 const T = {
   en:{brand:"The Hart Rules",switch:"عربي",
@@ -115,7 +121,8 @@ const T = {
     lead:"A short book that gives you the exact words to say when a fight starts, and how to fix it where the kids can see.",
     sayLabel:"Habit 1 starts with one sentence:",
     say:"“I feel… about this… I need…”",
-    buyBook:"Get the book", startFree:"Start free with Habit 1", bookPrice:"The book is <b>$14.99</b>",
+    buyBook:LAUNCH_PRICE?"Get the book · $7.99":"Get the book", startFree:"Start free with Habit 1", bookPrice:LAUNCH_PRICE?"The book: <s>$14.99</s> <b>$7.99</b>":"The book is <b>$14.99</b>",
+    sale:"🎉 New-year offer: up to 47% off · ends 31 December · left:", d:"d", h:"h", m:"m", save:x=>"Save "+x,
     pathTitle:"Start where you are",
     pathSub:"Try one habit for free. If it helps, the book has all seven.",
     soon:"Coming soon", free:"Free",
@@ -123,14 +130,15 @@ const T = {
       free:["Habit 1: Start soft","One page: the first sentence and how to try it tonight.","Get it free"],
       book:["The Hart Rules (the book)","All seven habits, each with the exact words, told through one family's week.","Get the book"],
       program:["30 days to a calmer home + 🎁 fridge kit","One short page a day: a Hart family moment, the sentence, a 5-minute exercise and a question for the two of you. Gift: the fridge kit (all seven habits on one page + 21 phrase cards).","Start the program"],
-      bundle:["⭐ Calm Home bundle","The book + the 30-day program + 🎁 the fridge kit. Instead of $53.99 bought separately. Year-end price until 31 December: start the new year calmer.","Get the bundle"]},
+      bundle:["⭐ Calm Home bundle (best value)","The book + the 30-day program + 🎁 the fridge kit. Worth $53.99 at regular prices. Until 31 December it is $34.99: only $5.99 more than the program, and the book comes with it. Start the new year calmer.","Get the bundle"]},
     foot:"These guides are for everyday arguments. If there is violence, threats or fear at home, contact a professional or your local emergency services."},
   ar:{brand:"قوانين عائلة هارت",switch:"English",
     h1:"سبع عادات لخلافات أهدأ بالبيت.",
     lead:"كتاب قصير بيعطيك الكلام بالزبط اللي بتحكيه لما تبلّش الخناقة، وكيف تصلّحوها قدّام الأولاد.",
     sayLabel:"العادة الأولى بتبلّش بجملة وحدة:",
     say:"«أنا أشعر... بخصوص هذا... وأحتاج...»",
-    buyBook:"اشتري الكتاب", startFree:"جرّب العادة الأولى ببلاش", bookPrice:"سعر الكتاب <b>$14.99</b>",
+    buyBook:LAUNCH_PRICE?"اشتري الكتاب · $7.99":"اشتري الكتاب", startFree:"جرّب العادة الأولى ببلاش", bookPrice:LAUNCH_PRICE?"الكتاب: <s>$14.99</s> <b>$7.99</b>":"سعر الكتاب <b>$14.99</b>",
+    sale:"🎉 عرض السنة الجديدة: خصم لحد ٤٧٪ · بيخلص ٣١ ديسمبر · باقي:", d:"يوم", h:"ساعة", m:"دقيقة", save:x=>"وفّر "+x,
     pathTitle:"ابدأ من وين ما بدك",
     pathSub:"جرّب عادة وحدة ببلاش. إذا ساعدتك، الكتاب فيه السبعة.",
     soon:"قريباً", free:"ببلاش",
@@ -138,14 +146,14 @@ const T = {
       free:["العادة ١: ابدأ بلطف","صفحة وحدة: أول جملة، وكيف تجرّبها الليلة.","خدها ببلاش"],
       book:["قوانين عائلة هارت (الكتاب)","العادات السبعة، كل وحدة مع الكلام بالزبط، من خلال أسبوع عيلة وحدة.","اشتري الكتاب"],
       program:["٣٠ يوم لبيت أهدى + 🎁 عدّة الثلاجة","صفحة قصيرة كل يوم: لحظة من عيلة هارت، والجملة، وتمرين ٥ دقايق، وسؤال إلكم التنين. هدية: عدّة الثلاجة (السبع عادات بورقة وحدة + ٢١ كرت جمل).","ابدأ البرنامج"],
-      bundle:["⭐ باقة البيت الهادي","الكتاب + برنامج الـ٣٠ يوم + 🎁 عدّة الثلاجة. بدل $53.99 لو اشتريتهم لحال. سعر آخر السنة لحد ٣١ ديسمبر: ابدأوا السنة الجديدة ببيت أهدى.","خد الباقة"]},
+      bundle:["⭐ باقة البيت الهادي (الأكثر توفيراً)","الكتاب + برنامج الـ٣٠ يوم + 🎁 عدّة الثلاجة. قيمتها بالأسعار العادية $53.99. لحد ٣١ ديسمبر بـ$34.99 بس: يعني بـ$5.99 زيادة عن البرنامج بتاخد الكتاب كمان. ابدأوا السنة الجديدة ببيت أهدى.","خد الباقة"]},
     foot:"هذه الأدلة للخلافات اليومية. إذا كان في البيت عنف أو تهديد أو خوف، تواصلوا مع مختص أو مع خدمات الطوارئ المحلية."}
 };
 const ITEMS = [
   {key:"free",    img:l=>`img/${l}-free-rule1-thumb-600.png`, price:"free", cls:"btn-dark"},
-  {key:"book",    img:l=>`img/${l}-book-thumb-600.png`,       price:"$14.99", cls:"btn-dark"},
-  {key:"program", img:null, num:"30", price:LAUNCH_PRICE?"<s>$39</s>$29":"$39", cls:"btn-dark"},
-  {key:"bundle",  img:l=>`img/${l}-kit.png`, price:LAUNCH_PRICE?"<s>$53.99</s>$39":"$44", star:true, cls:"btn-main"}
+  {key:"book",    img:l=>`img/${l}-book-thumb-600.png`,       price:LAUNCH_PRICE?"<s>$14.99</s>$7.99":"$14.99", badge:LAUNCH_PRICE?"-47%":"", cls:"btn-dark"},
+  {key:"program", img:null, num:"30", price:LAUNCH_PRICE?"<s>$39</s>$29":"$39", badge:LAUNCH_PRICE?"-26%":"", cls:"btn-dark"},
+  {key:"bundle",  img:l=>`img/${l}-kit.png`, price:LAUNCH_PRICE?"<s>$53.99</s>$34.99":"<s>$53.99</s>$44", badge:"save", star:true, cls:"btn-main"}
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const button = (url, label, cls, soon) => url
@@ -165,12 +173,17 @@ function render(lang){
   document.getElementById("heroActions").innerHTML =
     button(LINKS.book[lang], t.buyBook, "btn-main", t.soon) +
     (free ? button(free, t.startFree, "btn-ghost", t.soon) : `<span class="price-note">${t.bookPrice}</span>`);
+  const sale = document.getElementById("sale"); sale.hidden = !LAUNCH_PRICE;
+  const tick = () => { const ms = SALE_END - Date.now(); if (ms <= 0) { sale.hidden = true; return; }
+    const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60;
+    sale.innerHTML = `${t.sale} <b>${d} ${t.d} · ${h} ${t.h} · ${m} ${t.m}</b>`; };
+  tick(); clearInterval(window._saleT); window._saleT = setInterval(tick, 30000);
 
   document.getElementById("list").innerHTML = ITEMS.map(it => {
     const [name, desc, cta] = t.items[it.key];
     const pic = it.img ? `<img class="thumb" src="${it.img(lang)}" alt="" loading="lazy">` : `<div class="thumb num" aria-hidden="true">${it.num}</div>`;
     const price = it.price === "free" ? `<span class="free">${t.free}</span>` : it.price;
-    return `<article class="item${it.star?" star":""}">${pic}<div><h3>${name}</h3><p>${desc}</p><div class="row">${button(LINKS[it.key][lang], cta, it.cls, t.soon)}<span class="price">${price}</span></div></div></article>`;
+    return `<article class="item${it.star?" star":""}">${pic}<div><h3>${name}${it.badge?`<span class="badge${it.badge==="save"?" teal":""}">${it.badge==="save"?t.save(LAUNCH_PRICE?"$19":"$9.99"):it.badge}</span>`:""}</h3><p>${desc}</p><div class="row">${button(LINKS[it.key][lang], cta, it.cls, t.soon)}<span class="price">${price}</span></div></div></article>`;
   }).join("");
 
   const names = {instagram:"Instagram",tiktok:"TikTok",youtube:"YouTube",facebook:"Facebook"};
